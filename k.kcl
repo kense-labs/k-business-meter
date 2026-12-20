@@ -1,6 +1,6 @@
 package {
     name = "business_meter"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1891 K 用量计数聚合 (行业与生态 / 业务基础)"

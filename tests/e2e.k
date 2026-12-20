@@ -15,5 +15,10 @@ fn main() {
     let bad = business_meter::collect_usage(m, eids[..], bad_d[..], 1);
     assert(!bad.ok && bad.rc == 1);
     assert(business_meter::meter_diagnostic(bad.rc) == "invalid_event_batch");
+
+    let b1_n = business_meter::collect_usage(m, eids[..], ds[..], 0);
+    assert(!b1_n.ok && b1_n.rc == 1);
+    assert(business_meter::meter_diagnostic(0) == "ok");
+    assert(business_meter::meter_diagnostic(2) == "meter_dedup_capacity_full");
     print("E2E OK");
 }
