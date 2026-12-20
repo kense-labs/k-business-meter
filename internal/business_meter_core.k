@@ -1,4 +1,4 @@
-namespace core;
+namespace business_meter_core;
 
 import std;
 

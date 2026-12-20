@@ -1,7 +1,7 @@
 namespace business_meter;
 
 import std;
-import .internal.core;
+import .internal.business_meter_core;
 
 struct UsageMeter {
     seen_count:  i64     = 0,
@@ -36,7 +36,7 @@ fn collect_usage(m: UsageMeter&, eids: const i64[:], deltas: const i64[:], n: i6
     var dups: i64 = 0;
     for i in 0..n {
         let eid = eids[i];
-        if !core::has_eid(m.seen_ids[..], m.seen_count, eid) {
+        if !business_meter_core::has_eid(m.seen_ids[..], m.seen_count, eid) {
             if m.seen_count >= 16 { return CollectReport { ok: false, rc: 2, total_usage: m.total_usage, .. }; }
             m.seen_ids[m.seen_count] = eid;
             m.seen_count += 1;
