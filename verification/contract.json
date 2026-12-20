@@ -1,0 +1,8 @@
+{
+  "scope": "幂等用量计数聚合器，按 event_id 去重确保同一批计量事件重放两次后总用量与入账条数完全不变。",
+  "domain": "新事件与重复事件重放及非法计量值共 16 组用量聚合验证。",
+  "mutant": [
+    "        if !core::has_eid(m.seen_ids[..], m.seen_count, eid) {",
+    "        if true {"
+  ]
+}
