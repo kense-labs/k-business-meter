@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `98fdd3976600f7ca53ec0389cbc3c42e9343f1da`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `acd1778e495cdd38ecb5623869d7e5d1a0d6f765`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为幂等用量计数聚合器，按 event_id 去重确保同一批计量事件重放两次后总用量与入账条数完全不变。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 9 个，为假的有 7 个。
 - 输入边界为新事件与重复事件重放及非法计量值共 16 组用量聚合验证。
-- 契约文件 SHA-256 为 `f7fa1e8ac937ce0d0527d823caed165f11e5475e383561b6b5cd93ad7bd4b9e7`。
+- 契约文件 SHA-256 为 `fa419feb9e9dbec8631203a617bef0ebe6c8ffd7eb39fd10c02e72760b7c2b1f`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if !core::has_eid(m.seen_ids[..], m.seen_count, eid) {` 改为 `        if true {` 后，第 6 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if !business_meter_core::has_eid(m.seen_ids[..], m.seen_count, eid) {` 改为 `        if true {` 后，第 6 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

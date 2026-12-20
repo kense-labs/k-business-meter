@@ -1,6 +1,6 @@
 # k-business-meter
 
-K1891 · 用量计数聚合 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1891 · 用量计数聚合 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 幂等用量计数聚合器，按 event_id 去重确保同一批计量事件重放两次后总用量与入账条数完全不变。
 
@@ -11,7 +11,7 @@ K1891 · 用量计数聚合 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import business_meter;`：
 
 ```sh
-k add kense-labs/k-business-meter --version "^0.1.0"
+k add kense-labs/k-business-meter --version "^0.1.1"
 k lock
 k audit
 ```
