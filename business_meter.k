@@ -17,13 +17,13 @@ struct CollectReport {
     total_usage: i64  = 0,
 }
 
-fn meter_diagnostic(rc: i64) -> const u8[:] {
+inline fn meter_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_event_batch"; }
     return "meter_dedup_capacity_full";
 }
 
-fn collect_usage(m: UsageMeter&, eids: const i64[:], deltas: const i64[:], n: i64) -> CollectReport {
+inline fn collect_usage(m: UsageMeter&, eids: const i64[:], deltas: const i64[:], n: i64) -> CollectReport {
     if n <= 0 || n > 16 || n > eids.len || n > deltas.len {
         return CollectReport { ok: false, rc: 1, total_usage: m.total_usage, .. };
     }
@@ -38,7 +38,7 @@ fn collect_usage(m: UsageMeter&, eids: const i64[:], deltas: const i64[:], n: i6
         let eid = eids[i];
         if !business_meter_core::has_eid(m.seen_ids[..], m.seen_count, eid) {
             if m.seen_count >= 16 { return CollectReport { ok: false, rc: 2, total_usage: m.total_usage, .. }; }
-            m.seen_ids[m.seen_count] = eid;
+            m.seen_ids[m.seen_count & 15] = eid;
             m.seen_count += 1;
             m.total_usage += deltas[i];
             app += 1;
